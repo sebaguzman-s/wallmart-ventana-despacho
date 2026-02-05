@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reservar horario</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <main class="page">
+    <section class="phone">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <button class="icon-btn" id="btnBack" aria-label="Volver">‹</button>
+        <h1 class="topbar-title">Reservar horario</h1>
+        <button class="icon-btn" id="btnClose" aria-label="Cerrar">✕</button>
+      </header>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab" id="tabPickup" type="button">
+          <span class="tab-icon">🚗</span>
+          <span class="tab-text">Retiro Pickup</span>
+        </button>
+
+        <button class="tab active" id="tabDelivery" type="button">
+          <span class="tab-icon">🏠</span>
+          <span class="tab-text">Despacho a domicilio</span>
+        </button>
+      </div>
+
+      <!-- Address summary -->
+      <div class="address">
+        <div class="address-main">
+          <div class="address-name" id="customerName">Pedro Perez</div>
+          <div class="address-line" id="addressLineText">Monjitas, 2334, La Serena, Coquimbo</div>
+        </div>
+        <button class="link-btn" id="btnChangeAddress" type="button">Cambiar</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="subtitle">
+        Elige tu <strong>Despacho a domicilio</strong> fecha y hora
+      </div>
+
+      <!-- Dates row -->
+      <div class="dates">
+        <div class="dates-row" id="datesRow">
+          <!-- JS injects day chips here -->
+        </div>
+      </div>
+
+      <!-- Slots -->
+      <div class="slots" id="slotsList">
+        <div class="muted">Selecciona un día para ver horarios.</div>
+      </div>
+
+      <!-- Bottom action -->
+      <footer class="bottom">
+        <button class="reserve-btn" id="btnReserve" type="button" disabled>Reservar</button>
+        <div class="bottom-msg" id="bottomMsg"></div>
+      </footer>
+
+    </section>
+  </main>
+
+  <!-- Modal: Change address -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Cambiar dirección</div>
+        <button class="icon-btn small" id="modalClose" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field">
+          <span class="label">Código postal</span>
+          <input id="postalCodeInput" type="number" inputmode="numeric" min="0" max="99999" placeholder="Ej: 10000" />
+          <span class="hint">Esto determina la zona (cobertura) para disponibilidad.</span>
+        </label>
+
+        <label class="field">
+          <span class="label">Dirección</span>
+          <input id="addressLineInput" type="text" placeholder="Ej: Monjitas 2334, La Serena" />
+        </label>
+
+        <label class="field">
+          <span class="label">Nombre</span>
+          <input id="customerNameInput" type="text" placeholder="Ej: Pedro Perez" />
+        </label>
+
+        <div class="modal-actions">
+          <button class="btn" id="btnCancelModal" type="button">Cancelar</button>
+          <button class="btn primary" id="btnSaveAddress" type="button">Guardar</button>
+        </div>
+
+        <div class="modal-error" id="modalError"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
